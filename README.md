@@ -16,7 +16,7 @@ Its privacy-first approach is simple: the file is parsed, profiled, previewed, a
 
 **[Try CSV Health live →](https://aminhanifm.github.io/projects/csv-health/)**
 
-![CSV Health sample dataset report](docs/screenshots/csv-health-overview.png)
+![CSV Health sample dataset report](docs/screenshots/csv-health-overview.jpg)
 
 ## Features
 
