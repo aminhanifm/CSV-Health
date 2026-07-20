@@ -12,9 +12,17 @@ describe("CSV Health application", () => {
     const user = userEvent.setup();
     render(<App />);
 
+    expect(screen.getByRole("link", { name: "View CSV Health source on GitHub" })).toHaveAttribute(
+      "href",
+      "https://github.com/aminhanifm/CSV-Health",
+    );
+
     await user.click(screen.getByRole("button", { name: "Try the sample dataset" }));
     expect(await screen.findByRole("heading", { name: "sample-orders.csv" })).toBeInTheDocument();
     expect(screen.getByText("What deserves a closer look")).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "View CSV Health source on GitHub" }),
+    ).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: "Start over" }));
     expect(screen.getByRole("heading", { name: /Know your data/ })).toBeInTheDocument();

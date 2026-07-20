@@ -14,9 +14,9 @@ Its privacy-first approach is simple: the file is parsed, profiled, previewed, a
 
 ## Demo
 
-**Live demo:** `https://aminhanifm.github.io/projects/csv-health/`
+**[Try CSV Health live →](https://aminhanifm.github.io/projects/csv-health/)**
 
-> Screenshot/GIF placeholder: add a current product capture to `docs/` after the first public deployment.
+![CSV Health sample dataset report](docs/screenshots/csv-health-overview.png)
 
 ## Features
 
@@ -26,6 +26,7 @@ Its privacy-first approach is simple: the file is parsed, profiled, previewed, a
 - Deterministic type inference for text, number, boolean, date, empty, and mixed columns
 - Column statistics: missing and unique counts, examples, common values, numeric summaries, and date ranges
 - Indicators for missing values, repeated rows, empty rows and columns, constants, mixed types, date inconsistencies, IQR outliers, high-cardinality text, and structural parser errors
+- Scannable indicator totals, severity and category filters, and an accessible show-all control
 - Searchable, sortable column table with numeric and categorical charts
 - Local preview of the first 100 rows
 - Privacy-conscious Markdown and JSON reports that omit full rows and example values
