@@ -8,6 +8,7 @@ import { ColumnsView } from "./ColumnsView";
 import { OverviewView } from "./OverviewView";
 import { PreviewView } from "./PreviewView";
 import { PrivacyNotice } from "./PrivacyNotice";
+import { SourceLink } from "./SourceLink";
 
 interface ResultsShellProps {
   profile: DatasetProfile;
@@ -135,7 +136,10 @@ export const ResultsShell = ({ profile, onReset }: ResultsShellProps) => {
 
       <footer className="results-footer">
         <span>CSV Health findings are indicators for review, not guaranteed errors.</span>
-        <span>Processed locally · Nothing uploaded</span>
+        <div className="footer-meta">
+          <span>Processed locally · Nothing uploaded</span>
+          <SourceLink />
+        </div>
       </footer>
     </div>
   );

@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { FileSpreadsheet, ShieldCheck, Sparkles, UploadCloud } from "lucide-react";
 import { Brand } from "./Brand";
 import { PrivacyNotice } from "./PrivacyNotice";
+import { SourceLink } from "./SourceLink";
 
 interface UploadPanelProps {
   onFile: (file: File) => void;
@@ -143,7 +144,10 @@ export const UploadPanel = ({ onFile, onSample, error, isLoading }: UploadPanelP
 
       <footer className="site-footer">
         <Brand />
-        <span>Open source · MIT licensed</span>
+        <div className="footer-meta">
+          <span>Open source · MIT licensed</span>
+          <SourceLink />
+        </div>
       </footer>
     </main>
   );

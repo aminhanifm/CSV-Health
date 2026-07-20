@@ -2,10 +2,27 @@ import { expect, test } from "@playwright/test";
 
 test("loads the sample, explores results, exports, and resets", async ({ page }) => {
   await page.goto("/");
+  const sourceLink = page.getByRole("link", { name: "View CSV Health source on GitHub" });
+  await expect(sourceLink).toHaveAttribute("href", "https://github.com/aminhanifm/CSV-Health");
   await page.getByRole("button", { name: "Try the sample dataset" }).click();
 
   await expect(page.getByRole("heading", { name: "sample-orders.csv" })).toBeVisible();
   await expect(page.getByText("What deserves a closer look")).toBeVisible();
+  await expect(page.getByText(/total findings/)).toBeVisible();
+  await expect(sourceLink).toBeVisible();
+
+  const showAllFindings = page.getByRole("button", { name: /Show all \d+ findings/ });
+  await expect(showAllFindings).toHaveAttribute("aria-expanded", "false");
+  await showAllFindings.click();
+  await expect(page.getByRole("button", { name: "Show fewer findings" })).toHaveAttribute(
+    "aria-expanded",
+    "true",
+  );
+
+  await page.getByLabel("Category").selectOption("missing-values");
+  await expect(page.getByText(/matching findings/)).toContainText("total");
+  await expect(page.getByText("Missing values in customer_region")).toBeVisible();
+  await page.getByRole("button", { name: "Clear filters" }).click();
 
   await page.getByRole("tab", { name: /Columns/ }).click();
   await expect(page.getByRole("heading", { name: "Inspect every field" })).toBeVisible();
