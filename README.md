@@ -14,7 +14,7 @@ Its privacy-first approach is simple: the file is parsed, profiled, previewed, a
 
 ## Demo
 
-**Live demo:** `https://aminhanifm.github.io/CSV-Health/`
+**Live demo:** `https://aminhanifm.github.io/projects/csv-health/`
 
 > Screenshot/GIF placeholder: add a current product capture to `docs/` after the first public deployment.
 
