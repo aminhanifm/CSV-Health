@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { ResultsShell } from "./components/ResultsShell";
 import { UploadPanel } from "./components/UploadPanel";
 import { SAMPLE_CSV, SAMPLE_FILE_NAME } from "./data/sampleCsv";
@@ -29,6 +29,12 @@ const readFileAsText = (file: File): Promise<string> => {
 export const App = () => {
   const [state, setState] = useState<AppState>({ status: "idle" });
   const analysisId = useRef(0);
+
+  useLayoutEffect(() => {
+    if (state.status === "ready") {
+      window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+    }
+  }, [state.status]);
 
   const analyzeText = async (text: string, file: FileMetadata) => {
     const currentAnalysis = ++analysisId.current;

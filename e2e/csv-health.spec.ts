@@ -38,6 +38,29 @@ test("loads the sample, explores results, exports, and resets", async ({ page })
   await expect(page.getByRole("heading", { name: /Know your data/ })).toBeVisible();
 });
 
+test("scrolls to the report heading when sample analysis becomes ready", async ({ page }) => {
+  const viewports = [
+    { name: "desktop", width: 1280, height: 720 },
+    { name: "mobile", width: 390, height: 844 },
+  ];
+
+  for (const viewport of viewports) {
+    await test.step(viewport.name, async () => {
+      await page.setViewportSize({ width: viewport.width, height: viewport.height });
+      await page.goto("/");
+      await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+      await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+
+      await page.getByRole("button", { name: "Try the sample dataset" }).click();
+
+      const reportHeading = page.getByRole("heading", { name: "sample-orders.csv" });
+      await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+      await expect(reportHeading).toBeVisible();
+      await expect(reportHeading).toBeInViewport();
+    });
+  }
+});
+
 test("uploads and analyzes a valid CSV", async ({ page }) => {
   await page.goto("/");
   await page.locator('input[type="file"]').setInputFiles({

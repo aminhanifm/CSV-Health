@@ -19,6 +19,7 @@ describe("CSV Health application", () => {
 
     await user.click(screen.getByRole("button", { name: "Try the sample dataset" }));
     expect(await screen.findByRole("heading", { name: "sample-orders.csv" })).toBeInTheDocument();
+    expect(window.scrollTo).toHaveBeenCalledWith({ top: 0, left: 0, behavior: "auto" });
     expect(screen.getByText("What deserves a closer look")).toBeInTheDocument();
     expect(
       screen.getByRole("link", { name: "View CSV Health source on GitHub" }),
@@ -51,6 +52,7 @@ describe("CSV Health application", () => {
 
     await user.upload(input as HTMLInputElement, file);
     expect(await screen.findByRole("heading", { name: "people.csv" })).toBeInTheDocument();
+    expect(window.scrollTo).toHaveBeenCalledWith({ top: 0, left: 0, behavior: "auto" });
     expect(screen.getByText(/1 rows/)).toBeInTheDocument();
   });
 });
