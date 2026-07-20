@@ -1,0 +1,51 @@
+name: Bug report
+description: Report a reproducible problem in CSV Health
+title: "[Bug]: "
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a problem. Use generated, non-sensitive CSV examples only. Never attach confidential or personal data.
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Describe the observed behavior and what you expected instead.
+      placeholder: CSV Health showed… I expected…
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps
+      description: Include a minimal generated CSV snippet if it is safe to share.
+      placeholder: |
+        1. Open CSV Health
+        2. Select this generated CSV…
+        3. Open…
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+      placeholder: Firefox 145, Chrome 142, Safari 19…
+    validations:
+      required: true
+  - type: dropdown
+    id: privacy
+    attributes:
+      label: Does this concern a privacy or security vulnerability?
+      options:
+        - "No"
+        - "Yes — I will use the private security reporting process instead"
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Safety check
+      options:
+        - label: I have not included sensitive, personal, confidential, or production CSV data.
+          required: true
